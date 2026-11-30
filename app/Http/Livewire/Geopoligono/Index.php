@@ -49,6 +49,6 @@ public int $totalPoligonos = 0;
     public function render()
 
     {
-        return view('livewire.geopoligono.index');
+        return view('livewire.mapa.index');
     }
 }

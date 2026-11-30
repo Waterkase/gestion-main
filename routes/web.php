@@ -59,7 +59,7 @@ Route::middleware('auth')->group(function () {
     //Route::get('/nbc/{id}', registronbc::class)->name('nbc.editar');
     //Route::get('/nbc/editar/{id}', [Livewire\crearnbc\editar::class]);
     Route::get('/saime', saime::class)->name('saime');
-    Route::get('/mapa', mapa::class)->name('mapa');
+    Route::get('/mapa', geopoligono::class)->name('mapa');
     Route::get('/usuario', usuario::class)->name('usuario');
     Route::get('/dashboard', Dashboard::class)->name('dashboard');
     Route::get('/perfil', UserProfile::class)->name('perfil');

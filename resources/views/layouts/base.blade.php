@@ -26,7 +26,7 @@
     <script src="{{ asset('js/chart.min.js') }}"></script>
     <!-- CSS Files -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
-    <link id="pagestyle" href="{{ asset('assets/css/soft-ui-dashboard.css?v=1') }}" rel="stylesheet" />
+    <link id="pagestyle" href="assets/css/soft-ui-dashboard.css?v=1" rel="stylesheet" />
     @livewireStyles
 
     <!-- PWA -->

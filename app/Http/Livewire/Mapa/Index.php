@@ -47,7 +47,8 @@ class Index extends Component
                     'geometry', ST_AsGeoJSON(geom)::jsonb,
                     'properties', jsonb_build_object(
                         'id', id,
-                        'comucircu', \"comucircu\"
+                        'comucircu', \"comucircu\",
+                        'parroquia', \"parroquia\"
                     )
                 ) AS feature
                 FROM geopoligono

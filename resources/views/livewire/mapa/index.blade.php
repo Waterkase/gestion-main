@@ -6,7 +6,7 @@
                     <div>
                         {{-- <h3 class="text-info fw-semibold mb-1">MAPA TERRITORIAL: GEOPOLÍGONOS Y PUNTOS</h3> --}}
                         <p class="text-muted small mb-0">
-                            Comunas: <strong>{{ $totalPoligonos }}</strong> |
+                            Comunas: <strong>{{ $totalPoligonos }}</strong>
                             Puntos: <strong>{{ $totalPuntos }}</strong>
                         </p>
                     </div>
@@ -36,27 +36,16 @@
     </div>
 
     <!-- Ventana emergente al seleccionar un polígono -->
-    <div
-        id="modal-detalle-poligono"
-        style="display: none; position: fixed; inset: 0; z-index: 1050; background: rgba(0, 0, 0, 0.5); align-items: center; justify-content: center; padding: 16px;"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="titulo-modal-poligono"
-    >
+    <div id="modal-detalle-poligono" style="display: none; position: fixed; inset: 0; z-index: 1050; background: rgba(0, 0, 0, 0.5); align-items: center; justify-content: center; padding: 16px;" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-poligono">
         <div class="bg-white rounded-3 shadow-lg p-4" style="width: 100%; max-width: 440px;">
             <div class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-3">
                 <div>
-                    {{-- <small class="text-uppercase text-primary fw-semibold d-block">Tabla: geopoligono</small> --}}
                     <h5 id="titulo-modal-poligono" class="mb-0 fw-bold">Información de la Comuna</h5>
                 </div>
                 <button type="button" id="btn-cerrar-poligono-x" class="btn-close" aria-label="Cerrar"></button>
             </div>
 
             <div class="small">
-                {{-- <div class="d-flex justify-content-between py-2 border-bottom">
-                    <span class="text-muted fw-medium">ID:</span>
-                    <span id="pol-campo-id" class="fw-semibold font-monospace">-</span>
-                </div> --}}
                 <div class="d-flex justify-content-between py-2 border-bottom">
                     <span class="text-muted fw-medium">Comuna:</span>
                     <span id="pol-campo-comucircu" class="fw-semibold text-end">-</span>
@@ -65,20 +54,10 @@
                     <span class="text-muted fw-medium">Parroquia:</span>
                     <span id="pol-parroquia" class="text-end">-</span>
                 </div>
-                {{-- <div class="d-flex justify-content-between py-2 border-bottom">
-                    <span class="text-muted fw-medium">Creado:</span>
-                    <span id="pol-campo-created" class="text-end">-</span>
-                </div> --}}
-                {{-- <div class="d-flex justify-content-between py-2">
-                    <span class="text-muted fw-medium">Actualizado:</span>
-                    <span id="pol-campo-updated" class="text-end">-</span>
-                </div> --}}
             </div>
 
             <div class="d-flex justify-content-end mt-3 pt-2">
-                <button type="button" id="btn-cerrar-poligono" class="btn btn-primary btn-sm mb-0">
-                    Cerrar
-                </button>
+                <button type="button" id="btn-cerrar-poligono" class="btn btn-primary btn-sm mb-0">Cerrar</button>
             </div>
         </div>
     </div>
@@ -95,10 +74,6 @@
             </div>
 
             <div class="small">
-                {{-- <div class="d-flex justify-content-between py-2 border-bottom">
-                    <span class="text-muted fw-medium">ID:</span>
-                    <span id="pto-campo-id" class="fw-semibold font-monospace">-</span>
-                </div> --}}
                 <div class="d-flex justify-content-between py-2 border-bottom">
                     <span class="text-muted fw-medium">Nombre:</span>
                     <span id="pto-campo-nombre" class="fw-semibold text-end">-</span>
@@ -127,10 +102,6 @@
                     <span class="text-muted fw-medium d-block mb-1">Descripción:</span>
                     <span id="pto-campo-descripcion" class="d-block">-</span>
                 </div>
-                {{-- <div class="d-flex justify-content-between py-2">
-                    <span class="text-muted fw-medium">Coordenadas:</span>
-                    <span id="pto-campo-coords" class="font-monospace text-end">-</span>
-                </div> --}}
             </div>
 
             <div class="d-flex justify-content-end mt-3 pt-2">
@@ -163,11 +134,8 @@
         // Modal Polígono
         const modalPoligono = document.getElementById('modal-detalle-poligono');
         function abrirModalPoligono(props) {
-           // document.getElementById('pol-campo-id').textContent = props.id ?? 'N/A';
            document.getElementById('pol-parroquia').textContent = props.parroquia ?? 'Sin nombre';
             document.getElementById('pol-campo-comucircu').textContent = props.comucircu ?? 'Sin nombre';
-           // document.getElementById('pol-campo-created').textContent = props.created_at ?? 'No registrado';
-           // document.getElementById('pol-campo-updated').textContent = props.updated_at ?? 'No registrado';
             modalPoligono.style.display = 'flex';
         }
         function cerrarModalPoligono() {
@@ -186,7 +154,6 @@
         // Modal Punto
         const modalPunto = document.getElementById('modal-detalle-punto');
         function abrirModalPunto(pto) {
-            //document.getElementById('pto-campo-id').textContent = pto.id ?? 'N/A';
             document.getElementById('pto-campo-nombre').textContent = pto.nombre ?? 'Sin nombre';
             document.getElementById('pto-campo-categoria').textContent = pto.categoria ?? 'N/A';
             document.getElementById('pto-campo-parroquia').textContent = pto.parroquia ?? 'N/A';
@@ -194,7 +161,6 @@
             document.getElementById('pto-campo-eje').textContent = pto.eje ?? 'N/A';
             document.getElementById('pto-campo-direccion').textContent = pto.direccion ?? 'No registrada';
             document.getElementById('pto-campo-descripcion').textContent = pto.descripcion ?? 'Sin descripción';
-            //document.getElementById('pto-campo-coords').textContent = `${pto.latitud}, ${pto.longitud}`;
             modalPunto.style.display = 'flex';
         }
         function cerrarModalPunto() {
